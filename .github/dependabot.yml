@@ -18,6 +18,13 @@ updates:
     labels:
       - "dependencies"
       - "javascript"
+    groups:
+      # vitest と @vitest/* は同じバージョンを peer で要求し合うため、別々の PR だと
+      # どちらも npm ci が ERESOLVE で落ちる（#121）。必ず1本の PR で上げる
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
 
   # Enable version updates for GitHub Actions
   - package-ecosystem: "github-actions"
